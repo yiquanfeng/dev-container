@@ -6,7 +6,7 @@ ARG UNAME
 ARG UID
 ARG GID
 ARG PASSWORD
-
+ENV USER=${UNAME}
 ## replace the mirror and install dev package
 RUN sed -i 's/ubuntu.com/mirrors.cernet.edu.cn/g' /etc/apt/sources.list 
 
@@ -25,6 +25,7 @@ RUN groupadd -g $GID $UNAME || true && \
 
 
 WORKDIR /home/${UNAME}
-COPY entrypoint.sh /home/${UNAME}/
+COPY entrypoint.sh /home/tmp/
+RUN chmod 777 /home/tmp/entrypoint.sh
 USER $UNAME
-CMD ["/home/${UNAME}/entrypoint.sh"]
+CMD ["bash", "/home/tmp/entrypoint.sh"]
